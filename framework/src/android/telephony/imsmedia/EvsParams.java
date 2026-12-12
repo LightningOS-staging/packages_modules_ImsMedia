@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents EVS (Enhanced Voice Services) codec parameters.
- *
- * @hide
  */
+@Hide
 public final class EvsParams implements Parcelable {
     /** EVS band not specified */
     public static final int EVS_BAND_NONE = 0;
@@ -44,7 +44,7 @@ public final class EvsParams implements Parcelable {
     /** EVS full band */
     public static final int EVS_FULL_BAND = 1 << 3;
 
-    /** @hide */
+    @Hide
     @IntDef(
         value = {
            EVS_BAND_NONE,
@@ -99,7 +99,7 @@ public final class EvsParams implements Parcelable {
     /** 128.0 kbps for EVS primary */
     public static final int EVS_MODE_20 = 1 << 20;
 
-    /** @hide */
+    @Hide
     @IntDef(
         value = {
            EVS_MODE_0,
@@ -133,7 +133,7 @@ public final class EvsParams implements Parcelable {
     private final boolean mUseHeaderFullOnly;
     private final byte mCodecModeRequest;
 
-    /** @hide **/
+    @Hide
     public EvsParams(Parcel in) {
         evsBandwidth = in.readInt();
         evsMode = in.readInt();
@@ -152,27 +152,27 @@ public final class EvsParams implements Parcelable {
         this.mCodecModeRequest = codecModeRequest;
     }
 
-    /** @hide **/
+    @Hide
     public @EvsBandwidth int getEvsBandwidth() {
         return evsBandwidth;
     }
 
-    /** @hide **/
+    @Hide
     public @EvsMode int getEvsMode() {
         return evsMode;
     }
 
-    /** @hide **/
+    @Hide
     public byte getChannelAwareMode() {
         return channelAwareMode;
     }
 
-    /** @hide **/
+    @Hide
     public boolean getUseHeaderFullOnly() {
         return mUseHeaderFullOnly;
     }
 
-    /** @hide **/
+    @Hide
     public byte getCodecModeRequest() {
         return mCodecModeRequest;
     }

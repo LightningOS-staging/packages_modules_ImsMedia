@@ -20,6 +20,7 @@ package {
 
 android_library {
     name: "imsmedia-core",
+    min_sdk_version: "34",
     srcs: [
         "src/**/*.java",
         "src/**/*.aidl",
@@ -36,6 +37,7 @@ android_library {
     ],
     static_libs: [
         "android.hardware.radio.ims.media-V2-java",
+        "imsmedia_flags_java_lib",
         // TODO: move this to libs after API review
         "ImsMediaFramework",
     ],
@@ -59,6 +61,7 @@ android_app {
         "assets",
     ],
 
+    min_sdk_version: "34",
     privileged: true,
     certificate: "platform",
     platform_apis: true,

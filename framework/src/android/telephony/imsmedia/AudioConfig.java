@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents RTP (Real Time Control) configuration for audio stream.
- *
- * @hide
  */
+@Hide
 public final class AudioConfig extends RtpConfig {
     /** Adaptive Multi-Rate */
     public static final int CODEC_AMR = android.hardware.radio.ims.media.CodecType.AMR;
@@ -46,7 +46,7 @@ public final class AudioConfig extends RtpConfig {
     /** L16 is 16 bit Pulse Code Modulation */
     public static final int CODEC_L16 = 1 << 5;
 
-    /** @hide */
+    @Hide
     @IntDef(
         flag = true,
         value = {
@@ -72,7 +72,7 @@ public final class AudioConfig extends RtpConfig {
     @Nullable
     private EvsParams evsParams;
 
-    /** @hide */
+    @Hide
     AudioConfig(Parcel in) {
         super(RtpConfig.TYPE_AUDIO, in);
         pTimeMillis = in.readByte();
@@ -86,7 +86,7 @@ public final class AudioConfig extends RtpConfig {
         evsParams = in.readParcelable(EvsParams.class.getClassLoader(), EvsParams.class);
     }
 
-    /** @hide */
+    @Hide
     AudioConfig(Builder builder) {
         super(RtpConfig.TYPE_AUDIO, builder);
         this.pTimeMillis = builder.pTimeMillis;
@@ -100,82 +100,82 @@ public final class AudioConfig extends RtpConfig {
         this.evsParams = builder.evsParams;
     }
 
-    /** @hide **/
+    @Hide
     public byte getPtimeMillis() {
         return pTimeMillis;
     }
 
-    /** @hide **/
+    @Hide
     public void setPtimeMillis(byte pTimeMillis) {
         this.pTimeMillis = pTimeMillis;
     }
 
-    /** @hide **/
+    @Hide
     public int getMaxPtimeMillis() {
         return maxPtimeMillis;
     }
 
-    /** @hide **/
+    @Hide
     public void setMaxPtimeMillis(int maxPtimeMillis) {
         this.maxPtimeMillis = maxPtimeMillis;
     }
 
-    /** @hide **/
+    @Hide
     public boolean getDtxEnabled() {
         return dtxEnabled;
     }
 
-    /** @hide **/
+    @Hide
     public void setDtxEnabled(boolean dtxEnabled) {
         this.dtxEnabled = dtxEnabled;
     }
 
-    /** @hide **/
+    @Hide
     public int getCodecType() {
         return codecType;
     }
 
-    /** @hide **/
+    @Hide
     public void setCodecType(int codecType) {
         this.codecType = codecType;
     }
 
-    /** @hide **/
+    @Hide
     public byte getTxDtmfPayloadTypeNumber() {
         return mDtmfTxPayloadTypeNumber;
     }
 
-    /** @hide **/
+    @Hide
     public byte getRxDtmfPayloadTypeNumber() {
         return mDtmfRxPayloadTypeNumber;
     }
 
-    /** @hide **/
+    @Hide
     public void setTxDtmfPayloadTypeNumber(byte dtmfTxPayloadTypeNumber) {
         this.mDtmfTxPayloadTypeNumber = dtmfTxPayloadTypeNumber;
     }
 
-    /** @hide **/
+    @Hide
     public void setRxDtmfPayloadTypeNumber(byte dtmfRxPayloadTypeNumber) {
         this.mDtmfRxPayloadTypeNumber = dtmfRxPayloadTypeNumber;
     }
 
-    /** @hide **/
+    @Hide
     public byte getDtmfSamplingRateKHz() {
         return dtmfSamplingRateKHz;
     }
 
-    /** @hide **/
+    @Hide
     public void setDtmfSamplingRateKHz(byte dtmfSamplingRateKHz) {
         this.dtmfSamplingRateKHz = dtmfSamplingRateKHz;
     }
 
-    /** @hide **/
+    @Hide
     public AmrParams getAmrParams() {
         return amrParams;
     }
 
-    /** @hide **/
+    @Hide
     public EvsParams getEvsParams() {
         return evsParams;
     }

@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents AMR (Adaptive Multi-Rate) codec parameters.
- *
- * @hide
  */
+@Hide
 public final class AmrParams implements Parcelable {
     /** 4.75 kbps for AMR / 6.6 kbps for AMR-WB */
     public static final int AMR_MODE_0 = 1 << 0;
@@ -52,7 +52,7 @@ public final class AmrParams implements Parcelable {
     /** Silence frame for AMR / 23.85 kbps for AMR-WB */
     public static final int AMR_MODE_8 = 1 << 8;
 
-    /** @hide */
+    @Hide
     @IntDef(
         value = {
            AMR_MODE_0,
@@ -85,7 +85,7 @@ public final class AmrParams implements Parcelable {
      */
     private final int maxRedundancyMillis;
 
-    /** @hide **/
+    @Hide
     public AmrParams(Parcel in) {
         amrMode = in.readInt();
         octetAligned = in.readBoolean();
@@ -98,17 +98,17 @@ public final class AmrParams implements Parcelable {
         this.maxRedundancyMillis = maxRedundancyMillis;
     }
 
-    /** @hide **/
+    @Hide
     public @AmrMode int getAmrMode() {
         return amrMode;
     }
 
-    /** @hide **/
+    @Hide
     public boolean getOctetAligned() {
         return octetAligned;
     }
 
-    /** @hide **/
+    @Hide
     public int getMaxRedundancyMillis() {
         return maxRedundancyMillis;
     }

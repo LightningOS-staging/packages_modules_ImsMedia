@@ -15,6 +15,7 @@
  */
 package com.android.telephony.imsmedia.util;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Build;
 import android.support.annotation.VisibleForTesting;
@@ -65,7 +66,7 @@ public final class Log {
      */
     public static final int LOG_LEVEL_ERROR = 5;
 
-    /** @hide */
+    @Hide
     @IntDef(
         value = {
             LOG_LEVEL_ALL,

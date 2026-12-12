@@ -16,6 +16,7 @@
 
 package com.android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.hardware.radio.ims.media.CodecMode;
 import android.hardware.radio.ims.media.CodecParams;
 import android.hardware.radio.ims.media.CodecSpecificParams;
@@ -45,9 +46,8 @@ import java.util.Arrays;
 
 /**
  * Class consists of utility methods and sub classes
- *
- * @hide
  */
+@Hide
 public final class Utils {
 
     static final int UNUSED = -1;

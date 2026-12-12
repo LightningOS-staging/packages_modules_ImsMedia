@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -27,9 +28,8 @@ import java.util.Objects;
 /**
  * Class to encapsulate RTP (Real-time Transport Protocol) parameters
  * required for RTP context transfer to maintain RTP stream continuity
- *
- * @hide
  */
+@Hide
 
 public final class RtpContextParams implements Parcelable {
     /** Synchronization source (SSRC) identifier of RTP stream **/
@@ -43,7 +43,7 @@ public final class RtpContextParams implements Parcelable {
     /** Maximum 16bit value **/
     private static final int MAX_VALUE_16BIT = 65535;
 
-    /** @hide **/
+    @Hide
     public RtpContextParams(Parcel in) {
         mSsrc = in.readLong();
         mTimestamp = in.readLong();
@@ -56,17 +56,17 @@ public final class RtpContextParams implements Parcelable {
         this.mSequenceNumber = sequenceNumber;
     }
 
-    /** @hide **/
+    @Hide
     public long getSsrc() {
         return mSsrc;
     }
 
-    /** @hide **/
+    @Hide
     public long getTimestamp() {
         return mTimestamp;
     }
 
-    /** @hide **/
+    @Hide
     public int getSequenceNumber() {
         return mSequenceNumber;
     }

@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -28,9 +29,8 @@ import java.util.Objects;
 
 /**
  * The class represents RTCP (Real Time Control Protocol) configurations.
- *
- * @hide
  */
+@Hide
 public final class RtcpConfig implements Parcelable {
     /**
      * RTCP XR (extended report) types are not specified,
@@ -85,7 +85,7 @@ public final class RtcpConfig implements Parcelable {
      */
     private final int intervalSec;
 
-    /** @hide */
+    @Hide
     @IntDef(flag = true, prefix = { "FLAG_" }, value = {
         FLAG_RTCPXR_NONE,
         FLAG_RTCPXR_LOSS_RLE_REPORT_BLOCK,
@@ -102,7 +102,7 @@ public final class RtcpConfig implements Parcelable {
     /** Bitmask of RTCP-XR blocks to be enabled */
     private final @RtcpXrBlockType int rtcpXrBlockTypes;
 
-    /** @hide **/
+    @Hide
     private RtcpConfig(Parcel in) {
         canonicalName = in.readString();
         transmitPort = in.readInt();
@@ -110,7 +110,7 @@ public final class RtcpConfig implements Parcelable {
         rtcpXrBlockTypes = in.readInt();
     }
 
-    /** @hide **/
+    @Hide
     private RtcpConfig(final String canonicalName, final int transmitPort, final int intervalSec,
             final @RtcpXrBlockType int rtcpXrBlockTypes) {
         this.canonicalName = canonicalName;
@@ -119,22 +119,22 @@ public final class RtcpConfig implements Parcelable {
         this.rtcpXrBlockTypes = rtcpXrBlockTypes;
     }
 
-    /** @hide **/
+    @Hide
     public String getCanonicalName() {
         return canonicalName;
     }
 
-    /** @hide **/
+    @Hide
     public int getTransmitPort() {
         return transmitPort;
     }
 
-    /** @hide **/
+    @Hide
     public int getIntervalSec() {
         return intervalSec;
     }
 
-    /** @hide **/
+    @Hide
     public @RtcpXrBlockType int getRtcpXrBlockTypes() {
         return rtcpXrBlockTypes;
     }

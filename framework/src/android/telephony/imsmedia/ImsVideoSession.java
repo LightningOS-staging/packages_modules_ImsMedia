@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.telephony.ims.RtpHeaderExtension;
@@ -26,19 +27,18 @@ import java.util.List;
 
 /**
  * API to manage the video session
- *
- * @hide
  */
+@Hide
 public class ImsVideoSession implements ImsMediaSession {
     private static final String TAG = "ImsVideoSession";
     private final IImsVideoSession mSession;
 
-    /** @hide */
+    @Hide
     public ImsVideoSession(final IImsVideoSession session) {
         mSession = session;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public IBinder getBinder() {
         return mSession.asBinder();

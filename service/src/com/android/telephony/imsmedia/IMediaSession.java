@@ -16,13 +16,14 @@
 
 package com.android.telephony.imsmedia;
 
+import android.annotation.Hide;
+
 import com.android.telephony.imsmedia.Utils.OpenSessionParams;
 
 /**
  * Interface for media session
- *
- * @hide
  */
+@Hide
 interface IMediaSession {
     void openSession(OpenSessionParams sessionParams);
     void closeSession();

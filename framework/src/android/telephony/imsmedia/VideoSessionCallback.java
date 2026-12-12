@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Binder;
 import android.os.IBinder;
 import android.telephony.ims.RtpHeaderExtension;
@@ -25,20 +26,19 @@ import java.util.concurrent.Executor;
 
 /**
  * Video session callback APIs
- *
- * @hide
  */
+@Hide
 public class VideoSessionCallback extends ImsMediaManager.SessionCallback {
 
     private final CallbackBinder mCallbackBinder = new CallbackBinder(this);
 
-    /** @hide */
+    @Hide
     @Override
     public IBinder getBinder() {
         return mCallbackBinder;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public void setExecutor(final Executor executor) {
         mCallbackBinder.setExecutor(executor);

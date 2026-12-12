@@ -37,5 +37,6 @@ android_library {
             "frameworks/native/aidl/gui",
         ],
     },
+    min_sdk_version: "34",
     platform_apis: true,
 }

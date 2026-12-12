@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -36,9 +37,8 @@ import java.util.concurrent.Executor;
 
 /**
  * IMS media manager APIs to manage the IMS media sessions
- *
- * @hide
  */
+@Hide
 public class ImsMediaManager {
     private static final String TAG = "ImsMediaManager";
     @VisibleForTesting
@@ -244,13 +244,14 @@ public class ImsMediaManager {
     }
 
     public static abstract class SessionCallback {
-        /** @hide */
+
+        @Hide
         public IBinder getBinder() {
             // Base Implementation
             return null;
         }
 
-        /** @hide */
+        @Hide
         public void setExecutor(Executor executor) {
             // Base Implementation
         }

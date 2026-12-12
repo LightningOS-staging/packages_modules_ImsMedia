@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -26,9 +27,8 @@ import java.util.Objects;
 
 /**
  * Class to set the media quality status for notifications
- *
- * @hide
  */
+@Hide
 
 public final class MediaQualityStatus implements Parcelable {
     private final int mRtpInactivityTimeMillis;
@@ -36,7 +36,7 @@ public final class MediaQualityStatus implements Parcelable {
     private final int mRtpPacketLossRate;
     private final int mRtpJitterMillis;
 
-    /** @hide **/
+    @Hide
     public MediaQualityStatus(Parcel in) {
         mRtpInactivityTimeMillis = in.readInt();
         mRtcpInactivityTimeMillis = in.readInt();
@@ -44,7 +44,7 @@ public final class MediaQualityStatus implements Parcelable {
         mRtpJitterMillis = in.readInt();
     }
 
-    /** @hide **/
+    @Hide
     public MediaQualityStatus(Builder builder) {
         mRtpInactivityTimeMillis = builder.mRtpInactivityTimeMillis;
         mRtcpInactivityTimeMillis = builder.mRtcpInactivityTimeMillis;
@@ -52,22 +52,22 @@ public final class MediaQualityStatus implements Parcelable {
         mRtpJitterMillis = builder.mRtpJitterMillis;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtpInactivityTimeMillis() {
         return mRtpInactivityTimeMillis;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtcpInactivityTimeMillis() {
         return mRtcpInactivityTimeMillis;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtpPacketLossRate() {
         return mRtpPacketLossRate;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtpJitterMillis() {
         return mRtpJitterMillis;
     }

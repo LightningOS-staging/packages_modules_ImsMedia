@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents RTP (Real Time Control) configuration for text stream.
- *
- * @hide
  */
+@Hide
 public final class TextConfig extends RtpConfig {
 
     public static final int TEXT_CODEC_NONE = 0;
@@ -40,7 +40,7 @@ public final class TextConfig extends RtpConfig {
     // text codec - T140 - RFC 4103 with redundancy
     public static final int TEXT_T140_RED = 2;
 
-       /** @hide */
+       @Hide
     @IntDef(
         flag = true,
         value = {
@@ -57,7 +57,7 @@ public final class TextConfig extends RtpConfig {
     private final byte mRedundantLevel;
     private final boolean mKeepRedundantLevel;
 
-    /** @hide */
+    @Hide
     TextConfig(Parcel in) {
         super(RtpConfig.TYPE_TEXT, in);
         mCodecType = in.readInt();
@@ -67,7 +67,7 @@ public final class TextConfig extends RtpConfig {
         mKeepRedundantLevel = in.readBoolean();
     }
 
-    /** @hide */
+    @Hide
     TextConfig(Builder builder) {
         super(RtpConfig.TYPE_TEXT, builder);
         mCodecType = builder.mCodecType;
@@ -77,27 +77,27 @@ public final class TextConfig extends RtpConfig {
         mKeepRedundantLevel = builder.mKeepRedundantLevel;
     }
 
-    /** @hide **/
+    @Hide
     public int getCodecType() {
         return this.mCodecType;
     }
 
-    /** @hide **/
+    @Hide
     public int getBitrate() {
         return this.mBitrate;
     }
 
-    /** @hide **/
+    @Hide
     public byte getRedundantPayload() {
         return this.mRedundantPayload;
     }
 
-    /** @hide **/
+    @Hide
     public byte getRedundantLevel() {
         return this.mRedundantLevel;
     }
 
-    /** @hide **/
+    @Hide
     public boolean getKeepRedundantLevel() {
         return this.mKeepRedundantLevel;
     }

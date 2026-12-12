@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents RTP (Real Time Control) configuration for video stream.
- *
- * @hide
  */
+@Hide
 public final class VideoConfig extends RtpConfig {
 
     /** The mode that camera preview is displaying in the preview surface and the video frame does
@@ -49,7 +49,7 @@ public final class VideoConfig extends RtpConfig {
     */
     public static final int VIDEO_MODE_PAUSE_IMAGE = 2;
 
-    /** @hide */
+    @Hide
     @IntDef(
         flag = true,
         value = {
@@ -65,7 +65,7 @@ public final class VideoConfig extends RtpConfig {
     /** HEVC video codec */
     public static final int VIDEO_CODEC_HEVC = 1 << 6;
 
-    /** @hide */
+    @Hide
     @IntDef(
         flag = true,
         value = {
@@ -84,7 +84,7 @@ public final class VideoConfig extends RtpConfig {
     /** AVC High Profile idc */
     public static final int AVC_PROFILE_IDC_HIGH = 0x64;
 
-    /** @hide */
+    @Hide
     @IntDef(
             flag = true,
             value = {
@@ -115,7 +115,7 @@ public final class VideoConfig extends RtpConfig {
     /** HEVC Codec Main 10 profile */
     public static final int HEVC_PROFILE_MAIN10 = 0x00000002;
 
-    /** @hide */
+    @Hide
     @IntDef(
         flag = true,
         value = {
@@ -182,7 +182,7 @@ public final class VideoConfig extends RtpConfig {
     /** HEVC Codec main tier level 4.1 */
     public static final int HEVC_MAINTIER_LEVEL_41 = 0x00001000;
 
-    /** @hide */
+    @Hide
     @IntDef(
         flag = true,
         value = {
@@ -227,7 +227,7 @@ public final class VideoConfig extends RtpConfig {
      * certain rule, check RFC 6184. */
     public static final int MODE_INTERLEAVED = 2;
 
-    /** @hide */
+    @Hide
     @IntDef(
         flag = true,
         value = {
@@ -265,7 +265,7 @@ public final class VideoConfig extends RtpConfig {
     */
     public static final int PSFB_FIR = 1 << 4;
 
-    /** @hide */
+    @Hide
     @IntDef(
         flag = true,
         value = {
@@ -299,7 +299,7 @@ public final class VideoConfig extends RtpConfig {
     private final int mMaxMtuBytes;
     private final @RtcpFbTypes int mRtcpFbTypes;
 
-    /** @hide */
+    @Hide
     VideoConfig(Parcel in) {
         super(RtpConfig.TYPE_VIDEO, in);
         mVideoMode = in.readInt();
@@ -322,7 +322,7 @@ public final class VideoConfig extends RtpConfig {
         mCodecSprop = in.readString();
     }
 
-    /** @hide */
+    @Hide
     VideoConfig(Builder builder) {
         super(RtpConfig.TYPE_VIDEO, builder);
         mVideoMode = builder.mVideoMode;
@@ -345,32 +345,32 @@ public final class VideoConfig extends RtpConfig {
         mRtcpFbTypes = builder.mRtcpFbTypes;
     }
 
-    /** @hide **/
+    @Hide
     public int getVideoMode() {
         return this.mVideoMode;
     }
 
-    /** @hide **/
+    @Hide
     public int getCodecType() {
         return this.mCodecType;
     }
 
-    /** @hide **/
+    @Hide
     public int getFramerate() {
         return this.mFramerate;
     }
 
-    /** @hide **/
+    @Hide
     public int getBitrate() {
         return this.mBitrate;
     }
 
-    /** @hide **/
+    @Hide
     public int getCodecProfile() {
         return this.mCodecProfile;
     }
 
-    /** @hide **/
+    @Hide
     public int getCodecLevel() {
         return this.mCodecLevel;
     }
@@ -379,57 +379,57 @@ public final class VideoConfig extends RtpConfig {
         return this.mCodecSprop;
     }
 
-    /** @hide **/
+    @Hide
     public int getIntraFrameIntervalSec() {
         return this.mIntraFrameIntervalSec;
     }
 
-    /** @hide **/
+    @Hide
     public int getPacketizationMode() {
         return this.mPacketizationMode;
     }
 
-    /** @hide **/
+    @Hide
     public int getCameraId() {
         return this.mCameraId;
     }
 
-    /** @hide **/
+    @Hide
     public int getCameraZoom() {
         return this.mCameraZoom;
     }
 
-    /** @hide **/
+    @Hide
     public int getResolutionWidth() {
         return this.mResolutionWidth;
     }
 
-    /** @hide **/
+    @Hide
     public int getResolutionHeight() {
         return this.mResolutionHeight;
     }
 
-    /** @hide **/
+    @Hide
     public String getPauseImagePath() {
         return this.mPauseImagePath;
     }
 
-    /** @hide **/
+    @Hide
     public int getDeviceOrientationDegree() {
         return this.mDeviceOrientationDegree;
     }
 
-    /** @hide **/
+    @Hide
     public int getCvoValue() {
         return this.mCvoValue;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtcpFbTypes() {
         return this.mRtcpFbTypes;
     }
 
-    /** @hide **/
+    @Hide
     public int getMaxMtuBytes() {
         return mMaxMtuBytes;
     }

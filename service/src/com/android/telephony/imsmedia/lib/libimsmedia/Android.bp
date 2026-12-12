@@ -25,6 +25,12 @@ cc_defaults {
     ],
     shared_libs: [
         "libmediautils",
+        "libbase",
+        "libaconfig_storage_read_api_cc",
+        "server_configurable_flags",
+    ],
+    whole_static_libs: [
+        "imsmedia_flags_cc_lib",
     ],
     sanitize: {
         cfi: true,

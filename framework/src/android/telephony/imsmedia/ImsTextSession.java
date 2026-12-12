@@ -16,25 +16,25 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.util.Log;
 
 /**
  * API to manage the text session
- *
- * @hide
  */
+@Hide
 public class ImsTextSession implements ImsMediaSession {
     private static final String TAG = "ImsTextSession";
     private final IImsTextSession mSession;
 
-    /** @hide */
+    @Hide
     public ImsTextSession(final IImsTextSession session) {
         mSession = session;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public IBinder getBinder() {
         return mSession.asBinder();

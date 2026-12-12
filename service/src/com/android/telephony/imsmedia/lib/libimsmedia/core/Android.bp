@@ -64,11 +64,7 @@ cc_defaults {
     cflags: [
     ],
     header_libs: [
-    ],
-    include_dirs: [
-        "frameworks/native/include",
-        "frameworks/native/libs/binder/include/binder",
-        "frameworks/av/media",
+        "native_headers",
     ],
 }
 
@@ -96,10 +92,6 @@ cc_defaults {
         "libnativewindow",
         "libcamera2ndk",
         "libandroid",
-    ],
-    include_dirs: [
-        "frameworks/av/camera/ndk/include",
-        "frameworks/av/include",
     ],
 }
 
@@ -133,9 +125,6 @@ cc_library_static {
     ],
     local_include_dirs: [
         "include",
-    ],
-    include_dirs: [
-        "frameworks/av/media/utils/include",
     ],
     header_libs: [
         "libimsmedia_android_audio_headers",
